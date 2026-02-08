@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine 💖</title>
+
+    <style>
+        body {
+            background: #fdecef;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+        }
+
+        .card {
+            background: #f6f7f2;
+            width: 520px;
+            padding: 40px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            position: relative;
+        }
+
+        button {
+            padding: 12px 26px;
+            font-size: 16px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 10px;
+        }
+
+        #yes {
+            background: #ff4d6d;
+            color: white;
+        }
+
+        #no {
+            background: #eee;
+            position: absolute;
+        }
+
+        #warn {
+            margin-top: 15px;
+            color: #999;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h1>Sasi,<br>will you be my Valentine? 💗</h1>
+        <p>Choose wisely…</p>
+
+        <button id="yes" onclick="yesClicked()">YES</button>
+        <button id="no" onclick="noClicked()">NO</button>
+
+        <p id="warn"></p>
+
+        <p style="margin-top:20px;color:#ff4d6d;">💖 Made with love 💖</p>
+    </div>
+
+    <script>
+        let attempts = 0;
+
+        function yesClicked() {
+            window.open(
+                "https://tenor.com/en-GB/view/bubu-dudu-kisses-in-love-couple-excited-gif-9925876575945902349",
+                "_blank"
+            );
+        }
+
+        function noClicked() {
+            const noBtn = document.getElementById("no");
+            const card = document.querySelector(".card");
+            const warn = document.getElementById("warn");
+
+            attempts++;
+
+            if (attempts < 4) {
+                const maxX = card.clientWidth - noBtn.offsetWidth - 10;
+                const maxY = card.clientHeight - noBtn.offsetHeight - 10;
+
+                const x = Math.random() * maxX;
+                const y = Math.random() * maxY;
+
+                noBtn.style.left = x + "px";
+                noBtn.style.top = y + "px";
+            } else {
+                noBtn.style.display = "none";
+                warn.innerText = "Please don’t click NO 🥺💔";
+            }
+        }
+    </script>
+
+</body>
+
+</html>
